@@ -97,7 +97,7 @@ form, codex as its one `-c model="<v>"` token.
   frontmatter, so passing one replaces the pinned model) on the CONTENT of
   `<attempt>/prompt.txt` — the renderer derives it from the entry's
   `claude.agent`: under a true `review_web_authorized` the preset's web twin
-  (`-web` / `-high-web` / `-max-web`), under a false one the
+  (`-web` / `-high-web` / `-max-web` / `-fable-web`), under a false one the
   no-web base preset (`roster_v2.render_dispatch`, `CLAUDE_WEB_TWINS`) — save
   the final message VERBATIM to `<attempt>/raw.json`, then admit with
   `verdict_v2.py --admit … --end-marker '<END-VERDICT>' --admitted-out
@@ -114,7 +114,7 @@ form, codex as its one `-c model="<v>"` token.
   agent resolves over a plugin agent and would silently shadow the read-only
   reviewer. In the DEV tree there is no manifest and the bare name is the
   correct id. The ROSTER DATA is always BARE: `claude.agent` names one of the
-  six presets this host ships (`roster_v2.CLAUDE_WEB_TWINS`, the closed list —
+  eight presets this host ships (`roster_v2.CLAUDE_WEB_TWINS`, the closed list —
   SKILL rule 15), and any other value — a `:`-scoped id, an unlisted name, a
   name with a trailing newline or any other byte — is refused at resolve
   (`roster_v2._check_capabilities`), so nothing but a listed name ever reaches
@@ -982,7 +982,7 @@ spec `contracts/gemini-readonly.verify.toml` (V1-V5).
 - **Identity.** The leader spawns EXACTLY the printed `subagent_type`
   (§ v2 dispatch shapes). Under a true web condition — every round under
   the owner's standing authorization — that is the named preset's `-web` twin
-  (`cross-family-review-reviewer-web`, `-high-web`, `-max-web`; frontmatter
+  (`cross-family-review-reviewer-web`, `-high-web`, `-max-web`, `-fable-web`; frontmatter
   `tools: Read, Grep, Glob, WebSearch, WebFetch`, the preset's model and
   effort); under a false condition it is the base preset itself.
 - **The base preset (a false-condition round).**
@@ -1003,14 +1003,16 @@ spec `contracts/gemini-readonly.verify.toml` (V1-V5).
   names; its `-web` twin carries the same model and effort. The base preset's
   frontmatter pins the current model (its `model:` line) and `effort: xhigh`. Leave
   the model out of session inheritance: an unpinned agent inherits the leader's
-  SESSION model and can silently run a heavier tier such as fable, which is out
-  of the review rotation. Escalation for a very-important AND algorithmically
+  SESSION model and can silently run a model other than the one the preset
+  pins. Escalation for a very-important AND algorithmically
   complex round = `subagent_type: triad-dispatch:cross-family-review-reviewer-max` (identical
   body, `effort: max`; the entry's `claude.agent` names it and a true web
   condition spawns `-max-web`). Effort is frontmatter-fixed with no per-invocation
   override, so the sibling definition IS the escalation mechanism. A THIRD
   sibling, `cross-family-review-reviewer-high` (identical body, `effort:
-  high`), is an opt-in preset that no shipped default enables. A roster that
+  high`), is an opt-in preset that no shipped default enables; a FOURTH,
+  `cross-family-review-reviewer-fable` (identical body, `model: fable`,
+  `effort: xhigh`), is likewise named by no shipped default. A roster that
   wants it names it in an entry's nested `claude.agent` block — the `claude`
   entry itself, or an added ORDINARY entry such as `x-claude-high` in a
   project override `.claude/triad-review-legs.json`; an added entry's `acceptance` is DATA
@@ -1019,9 +1021,10 @@ spec `contracts/gemini-readonly.verify.toml` (V1-V5).
   read the same packet bytes and the same shared clauses; they differ in the
   entry's binding (`leg_name`) and in the preset each names, so a verdict
   difference is never a framing one: it comes from the presets' tiers where
-  they differ, or from run-to-run variation. Every preset names the model by the `opus`
-  alias (Claude Code resolves it to the latest Opus; an older model is not
-  selectable). These three and their `-web` twins are the CLOSED list a v2
+  they differ, or from run-to-run variation. Every preset names the model by an
+  alias — `opus`, or `fable` for the `-fable` pair (Claude Code resolves an alias
+  to the latest model of that name; an older model is not
+  selectable). These four and their `-web` twins are the CLOSED list a v2
   entry may name (C12);
   `prepare` binds the spawned file's sha256 (with the model and effort it
   pins), and `collect` / `retry` refuse a changed or missing file — a new

@@ -226,7 +226,7 @@ against that same contract, and a claude entry spawns a shipped preset file.
 `prepare` records `toolkit_map` in `.roster-r<N>.json` — every file directly under `lib/`
 (the adoption record `lib/lib-adoption.json` included), every regular file under the
 vendored package `lib/triad_dispatch_lib/`, every file of the vendored `spec/`
-(`__pycache__`, `*.pyc` / `*.pyo` and `.DS_Store` excluded on all three) and the six
+(`__pycache__`, `*.pyc` / `*.pyo` and `.DS_Store` excluded on all three) and the eight
 shipped reviewer presets, each with its sha256 — and `collect` (before any entry is judged) and `retry`
 (before `v2_write_attempt`, so a refusal leaves nothing behind) compare it
 with the installed files. Any changed, added or missing file refuses: `the

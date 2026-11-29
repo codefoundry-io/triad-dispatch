@@ -161,6 +161,7 @@ CLI_PATTERNS: dict[str, dict[str, tuple[str, ...]]] = {
         ),
         "CLI_SUB_CAP_PATTERNS": (
             "your ai credits balance is too low to continue",  # agy "Your AI credits balance is too low to continue." — agy changelog 1.2.15 (vendor source); contracts/vendor-failure-lines.json agy row; stream position not captured
+            "third-party quota reached. please switch to gemini models or upgrade your subscription to increase your limits",  # agy stderr "error: Third-party quota reached. Please switch to Gemini models or upgrade your subscription to increase your limits. Resets in <t>." (agy 1.5.19, run-log 20261129T030433Z-51075-24cb043e, measured 2026-11-29); the contracts/vendor-failure-lines.json agy row is requested in library PR #33 (DL-183) and is not in the vendored release yet
             "individual quota reached. please upgrade your subscription to increase your limits",  # agy stderr "error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in <t>." (agy 1.4.0, run-log 20261016T211324Z-87139-71634e78; learned by the repair loop, promoted per repair-loop § 5e); contracts/vendor-failure-lines.json agy row (dev5)
         ),
         "CONFIG_CONFLICT_PATTERNS": (

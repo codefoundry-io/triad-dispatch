@@ -35,7 +35,7 @@
         "route": null
       },
       "agy": {
-        "model": "gemini-4-argon-high",
+        "model": "gemini-4-carbon-high",
         "effort": "high"
       },
       "gemini": {

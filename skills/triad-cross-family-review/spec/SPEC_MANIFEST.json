@@ -26,7 +26,7 @@
     "reference/process.md": "f9ac64873975f3581f1591978204d44cf03002091515895eb06757a58e5156ff",
     "reference/review-rules.md": "2a801373a518217fa9f29242318e3e910662a40d436a37f22b2a130bc6523112",
     "reference/spec-authoring.md": "3909eec267d17b91dade12305fee57d30b46df1f6a8a48d03a39214cf9f21c56",
-    "review-legs.default.json": "701d34ad65f2aced87d4f5dae97b579b1688ef4dcb4aa16429106843677a759e"
+    "review-legs.default.json": "149f1506aca559a488cb886fafb2179e7fe4f3d3a885f47c4743c03203f0ac39"
   },
   "host_data": [
     "review-legs.default.json"

@@ -136,7 +136,7 @@ GOOGLE_SKIP_NONE = ("no Google CLI installed — skip and log (R-GOOGLE); "
 PLACEHOLDER_RE = re.compile(r"<[^<>\n]+>")
 # R-ROSTER On A, R-REVIEW-WEB (cases C12, C32): THE CLOSED LIST of reviewer
 # presets this host ships (`agents/<name>.md`), each base preset with its web
-# twin. A claude entry names one of the six by its BARE name — the host
+# twin. A claude entry names one of the eight by its BARE name — the host
 # scopes it in a plugin install (`review_scratch._qualify_claude_agent_id`) —
 # and any other name is refused at resolve: `subagent_type: None` would spawn
 # the layout default (the base reviewer preset), and a preset this host does not
@@ -148,6 +148,7 @@ CLAUDE_WEB_TWINS = {
     "cross-family-review-reviewer": "cross-family-review-reviewer-web",
     "cross-family-review-reviewer-high": "cross-family-review-reviewer-high-web",
     "cross-family-review-reviewer-max": "cross-family-review-reviewer-max-web",
+    "cross-family-review-reviewer-fable": "cross-family-review-reviewer-fable-web",
 }
 # A shipped preset's two pins, one line each in its frontmatter (the shape the
 # build-time check of the shipped files fixes; no YAML is parsed).
@@ -504,7 +505,7 @@ def _toolkit_map() -> dict[str, str]:
     """`{relpath: sha256}` of this install's review toolkit — every regular
     file directly under `lib/` (`.py`, `.sh`, the adoption record
     `lib-adoption.json`), the vendored package `lib/triad_dispatch_lib/**`, the
-    vendored `spec/**` and the six shipped reviewer presets — relpaths
+    vendored `spec/**` and the eight shipped reviewer presets — relpaths
     relative to `_LAYOUT_ROOT`, keys sorted, `__pycache__` / `*.pyc` / `*.pyo`
     / `.DS_Store` skipped on every arm alike, or a RosterError naming an
     unreadable file (R-PREPARE, R-RETRY; case C19). `prepare` records it;

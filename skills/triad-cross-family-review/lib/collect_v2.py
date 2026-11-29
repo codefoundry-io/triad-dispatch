@@ -1545,7 +1545,7 @@ def _check_toolkit(record: dict, what: str) -> None:
     (`roster_v2._toolkit_map` at prepare: every file directly under `lib/`
     including `lib-adoption.json`, every regular file under the vendored
     package `lib/triad_dispatch_lib/` and the vendored `spec/**` — bytecode
-    and `.DS_Store` skipped on all three — and the six shipped presets, each
+    and `.DS_Store` skipped on all three — and the eight shipped presets, each
     file's sha256) is
     compared with the installed files. A live map that cannot be derived —
     a package file that is not its adoption record, a malformed record, an
