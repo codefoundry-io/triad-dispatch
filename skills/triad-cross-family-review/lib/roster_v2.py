@@ -122,8 +122,9 @@ SCALAR_LEG_FIELDS = ("vendor", "enabled", "acceptance", "timeout_s", "note")
 
 # Adapter capability vocabularies — the wrappers' own choice lists, not model
 # catalogs: codex_wrapper.py `--reasoning` and antigravity_wrapper.py
-# `--effort`. There is no claude tier list: host A cannot apply one, so
-# `claude.effort` is REFUSED rather than validated against a vocabulary.
+# `--effort`. There is no claude tier list: host A's native call passes no
+# effort (R-BIND, C85), so `claude.effort` is REFUSED rather than validated
+# against a vocabulary.
 CODEX_REASONING = ("low", "medium", "high", "xhigh", "max")
 AGY_EFFORT = ("low", "medium", "high")
 
@@ -620,12 +621,12 @@ def _check_capabilities(leg: dict) -> None:
     claude = leg.get("claude") or {}
     if claude.get("effort") is not None:
         # Same shape as the gemini rule above, and for the same reason: the
-        # HOST cannot apply the value. A claude leg is a NATIVE in-session
-        # Agent spawn, and that spawn has no effort parameter — the effort
-        # tier is pinned INSIDE the named agent preset (owner model-tier
-        # policy: effort has no per-invocation override, so a different tier
-        # is a different agent id), so a configured tier would silently never
-        # apply.
+        # HOST does not apply the value. A claude leg is a NATIVE in-session
+        # Agent spawn, and that spawn passes no `effort` (the shared spec's
+        # call shape, R-BIND / C85: a per-call effort would override the
+        # preset's) — the effort tier is pinned INSIDE the named agent preset
+        # (a different tier is a different agent id), so a configured tier
+        # would silently never apply.
         raise RosterError(
             f"roster entry '{name}': claude.effort is not applicable on host A "
             f"— the effort tier is pinned by the named agent preset (a "

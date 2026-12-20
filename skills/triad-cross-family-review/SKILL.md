@@ -186,7 +186,8 @@ Five references carry the detail — open one only when its column applies.
    definition or substantive change to the gated design goes to the OWNER
    before that design work starts (line growth alone is not one); (b)
    **convergence** — `collect` returns `AGREED` (exit 0) on the current
-   basis; a fix applied after it is a new basis and owes its own round; (c)
+   basis and no native-call mismatch is recorded for the round (rule 10); a
+   fix applied after it is a new basis and owes its own round; (c)
    **no progress** — stop repeating an item no new evidence addresses (items
    still progressing continue), and stop automatic rounds when no remaining
    item has a concrete path to new verification or to resolving a necessary
@@ -295,6 +296,31 @@ Five references carry the detail — open one only when its column applies.
     and their `-web` twins alike) carry no persona, intensity request or
     predicted-defect list: the prompt of the round carries the purpose and the
     criteria, the body adds none (R-PROMPT).
+    **The spawn is ONE fixed call (R-BIND, C85).** `Agent` with exactly the
+    printed `subagent_type`; `prompt` = the exact content of the printed
+    `prompt.txt`, every character, ending as the printed line states (never
+    add or drop a final newline); a short neutral `description` (a label such
+    as `review leg` — no instruction and no input for the reviewer).
+    `run_in_background` is the only other parameter allowed: no `model`, no
+    `effort`, nothing else. This call is the exception to any rule that asks
+    for a per-call model or effort: either would override the preset's pin
+    (rule 15). Compare the call with the printed line BEFORE you send it and
+    correct it then. A call the tool refused before any reviewer started (a
+    missing `description` is refused that way) changed nothing: send the
+    printed call again, correctly, on the same attempt (R-RETRY: the basis is
+    unchanged, no new round). **A call that differs and DID start a reviewer
+    holds the round from gate use, even when `collect` prints `AGREED`**:
+    save and admit its reply as usual (Flow 3; remove and re-answer nothing),
+    write the mismatch down at once — the attempt's `binding.json` values
+    (review ID, entry, attempt, content digest) and what differed — in your
+    own notes AND in the project's durable review record, both outside the
+    packet directory, and prepare a NEW round for every entry. After a resume
+    honor a recorded hold even when the call is no longer visible. When you
+    can see only part of a sent call, compare every field you see: a visible
+    difference or extra field is a mismatch (hold the round as above), and
+    the fields you cannot see are unverified. A call you can no longer see
+    at all that no record names is unverified, not a mismatch, and blocks
+    nothing.
     A claude SAFE does not average away a vendor must-fix: verify it (rule 4).
 11. **Every leg gets the same shared prompt (R-PROMPT).** The vendored clauses
     give every selected entry the same purpose (selected by `--review-kind`),
@@ -395,8 +421,8 @@ Five references carry the detail — open one only when its column applies.
     a round runs at live in the roster files (`agy.model` / `agy.effort`,
     `codex.model` / `codex.reasoning`, `gemini.model` for the legacy gemini-compatibility route, `claude.agent`).
     **The claude leg picks a SHIPPED PRESET.** It runs as a native Claude Code subagent whose model and
-    effort are fixed in its agent file: Claude Code has no per-call effort setting, and the spawn passes
-    NO `model` parameter (one would override the file's pin). So `claude.model` and `claude.effort` must
+    effort are fixed in its agent file: the spawn passes NO `model` and NO `effort` parameter (either one
+    would override the file's pin — rule 10). So `claude.model` and `claude.effort` must
     be null (refused, as `gemini.effort` is), and another model or effort is another preset — a host
     release, not a roster value. Name one in `claude.agent` by its bare name, in a plugin install too (a
     `:` is refused; the host adds the scope). A name outside the eight shipped presets (the four below
@@ -494,8 +520,9 @@ close it and prepare a new round.
    carries `--sandbox read-only`, the entry's tier, `--attempt <k>`, the
    producer schema file where the route takes one, the absolute `--prompt-file`
    / `--cwd`, the timeout and the redirections into that attempt dir. The claude
-   NATIVE entry is not a wrapper call: spawn `Agent` with the printed
-   `subagent_type` and NO `model` parameter (rule 15) on the CONTENT of the printed `prompt.txt` (rule 10) AFTER
+   NATIVE entry is not a wrapper call: make the ONE fixed call of rule 10 — `Agent` with the printed
+   `subagent_type`, `prompt` = the exact content of the printed `prompt.txt`, a neutral `description`,
+   optionally `run_in_background`, and no `model`, no `effort`, nothing else — AFTER
    its `guard:` line exits 0, then save its reply VERBATIM to the printed
    `raw.json`, never over an existing file — its LAST `SubagentHandback`
    tool_use `message` if it handed back that way, else its last assistant text.
@@ -516,7 +543,8 @@ close it and prepare a new round.
    into ONE outcome, which IS the exit code:
    - **`AGREED` (0)** — the selected roster is nonempty and EVERY entry
      returned a valid, explicit `SAFE TO MERGE` with no blocking finding and
-     no open question; family coverage is reported, never a threshold. Proceed to Flow 5.
+     no open question; family coverage is reported, never a threshold. Proceed to Flow 5 — unless a
+     native-call mismatch is recorded for this round (rule 10): then the round is held and a NEW round follows.
    - **`BLOCKED` (4)** — a valid entry's verdict is not `SAFE TO MERGE` (a
      Minor-only negative included, recorded as a deviation), or it carries a
      blocking finding or an unresolved OPEN QUESTION. VERIFY each finding
@@ -534,7 +562,8 @@ close it and prepare a new round.
    - A CONFLICTED item (both findings survive verification) → the owner
      decides that item, with the rule-12 conflict table; an item oscillating
      without new evidence stops repeating; every other item continues (R-STOP).
-   - The round collected `AGREED` and no fix follows → the gate is done once
+   - The round collected `AGREED`, no native-call mismatch is recorded for it
+     (rule 10) and no fix follows → the gate is done once
      every rule-14 obligation is discharged (owed repros run; SPECULATIVE /
      UNKNOWN-CONTEXT residuals and every unfixed REAL Minor recorded).
    - No remaining item has a path to new evidence (rule 5c; rule 14's TERMINAL

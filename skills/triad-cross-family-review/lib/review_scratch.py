@@ -2886,6 +2886,17 @@ def _v2_unsealed_guard(attempt_dir: Path, absent: list) -> str:
     return f"{{ {test}; }} || {{ echo {q(why)} >&2; exit 1; }}"
 
 
+def _v2_prompt_end_note(prompt: str) -> str:
+    """How the rendered prompt ENDS, for the native claude line (R-BIND, case
+    C85): the leader copies the content of `prompt.txt` into the `Agent` call,
+    and the count of final newlines is the one part of it a line-numbered view
+    of the file does not show."""
+    n = len(prompt) - len(prompt.rstrip("\n"))
+    if n:
+        return f"it ends with {n} newline(s): keep exactly {n}"
+    return "it ends with no newline: add none"
+
+
 def v2_print_dispatch(alloc: dict, packet_dir: Path, worktree: Path,
                       label: str) -> None:
     """ONE complete dispatch line for this entry's attempt, plus the checks
@@ -2918,17 +2929,28 @@ def v2_print_dispatch(alloc: dict, packet_dir: Path, worktree: Path,
                   f"default reviewer is never substituted for a missing "
                   f"one. Prepare a new round")
         raw = Path(dispatch["stdout_path"])
-        # NO `model` PARAMETER (C34, R-ROSTER): the Agent tool's per-call
-        # `model` outranks the subagent's `model` frontmatter, so the preset
-        # pin is the leg's model selection only when the spawn passes none.
+        # THE WHOLE CALL SHAPE (R-BIND, case C85; C34, R-ROSTER): the shared
+        # spec fixes host A's native call as the recorded `subagent_type`,
+        # `prompt` = the exact decoded content of `prompt.txt`, a `description`
+        # used only as a neutral label and an optional `run_in_background` —
+        # nothing else. The Agent tool's per-call `model` AND `effort` both
+        # outrank the subagent's frontmatter, so the preset pin is the leg's
+        # model and effort selection only when the spawn passes neither.
+        # THE END OF THE PROMPT IS STATED: a line-numbered view of the file
+        # does not show whether it ends with a newline, and a dropped or added
+        # final newline is a prompt the round did not render.
         # THE SPAWN AND THE SAVE ARE GUARDED (R-BIND, case C66): the `guard:`
         # line exits nonzero once the attempt is sealed or already holds its
         # raw reply, so a repeated spawn never saves over a recorded receipt.
         _emit_payload(
             f"  {name} : run the `guard:` line first (it must exit 0), then "
-            f"spawn `Agent` subagent_type `{agent}` with no `model` parameter "
-            f"(a passed model overrides the agent's frontmatter pin) on the "
-            f"CONTENT of {q(str(attempt_dir / 'prompt.txt'))}, then save the "
+            f"spawn `Agent` subagent_type `{agent}` with `prompt` = the exact "
+            f"CONTENT of {q(str(attempt_dir / 'prompt.txt'))} "
+            f"({_v2_prompt_end_note(alloc['prompt'])}) and a short neutral "
+            f"`description` label; `run_in_background` is the only other "
+            f"parameter allowed: no `model`, no `effort`, nothing else (a "
+            f"passed model or effort overrides the agent's frontmatter pin). "
+            f"Then save the "
             f"final message VERBATIM (no de-escape, no edits) to "
             f"{q(str(raw))}, never over an existing file\n")
         _emit_payload(f"{_V2_PAD}guard: "

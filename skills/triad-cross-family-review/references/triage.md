@@ -349,7 +349,7 @@ it: leader autonomy covers REAL findings with the smallest adequate fix.
 | rule | trigger | what happens |
 |---|---|---|
 | design or plan change | a finding's fix requires changing the gated plan or design — a new contract, a restructured order of operations, a new public def/class not in the gated design | OWNER discussion BEFORE any design work; no round count is a stop by itself — non-contradicting in-design bug fixes continue at any round |
-| convergence | `collect` returned `AGREED` on the current basis and no fix follows | the gate is done. A fix after it is a new basis and owes its own FULL round (R-REREVIEW — there is no focused re-confirm, SKILL rule 5) |
+| convergence | `collect` returned `AGREED` on the current basis, no native-call mismatch is recorded for the round (SKILL rule 10) and no fix follows | the gate is done. A fix after it is a new basis and owes its own FULL round (R-REREVIEW — there is no focused re-confirm, SKILL rule 5) |
 | no progress | no new evidence addresses an item, or no remaining item has a concrete path to new verification or to resolving a necessary fact | stop repeating that item; stop the automatic rounds when nothing has a path; record dissent, uncertainty and the stop reason (R-STOP). The round stays non-agreed |
 | occurrence gate | a REACHABLE-UNOBSERVED item has no repro from REAL vendor output (capture / run-log / audit row) | DISCLOSED residual, no code — a fixture-only repro does not promote it |
 | docs never gate | a finding is text-only on NARRATIVE documentation | batched into one post-merge doc-resync commit; never a round trigger. A rule, schema, prompt clause or policy file is review scope even as text (R-PREPARE, SKILL rule 5) |

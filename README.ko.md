@@ -162,8 +162,8 @@ OAuth 로그인; 또는 호환 경로인 `gemini` 로그인.
 
 *`triad-cross-family-review` 의 claude leg 를 기본값과 다른 모델이나 effort 로 돌리고
 싶을 때만.* 이 leg 는 Claude Code 의 native subagent 로 돌고, 모델과 effort 는 그 agent
-파일에 고정되어 있습니다. Claude Code 에는 호출마다 effort 를 정하는 설정이 없으므로,
-다른 effort 는 다른 preset 입니다. 플러그인이 제공하는 preset (각각 같은 모델·effort 의
+파일에 고정되어 있습니다. 리뷰 호출은 호출별 model 이나 effort 를 넘기지 않으므로 (둘 중
+하나라도 넘기면 agent 파일의 값을 덮어씁니다), 다른 모델이나 effort 는 다른 preset 입니다. 플러그인이 제공하는 preset (각각 같은 모델·effort 의
 `-web` 쌍이 있고, 웹을 쓰는 리뷰 라운드는 그 쌍을 띄웁니다):
 
 | `claude.agent` | 모델 | effort |

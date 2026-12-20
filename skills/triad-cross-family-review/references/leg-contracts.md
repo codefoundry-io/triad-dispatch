@@ -92,10 +92,14 @@ form, codex as its one `-c model="<v>"` token.
   compatibility with the older gemini CLI (legacy compatibility), not the
   default Google route; this shape is a textual pin, not a measured one.
 - **claude** — no wrapper. Spawn `Agent` with EXACTLY the `subagent_type`
-  the dispatch line prints (from `dispatch.json`) and no `model` parameter
-  (the Agent tool's per-call `model` outranks the preset's `model`
-  frontmatter, so passing one replaces the pinned model) on the CONTENT of
-  `<attempt>/prompt.txt` — the renderer derives it from the entry's
+  the dispatch line prints (from `dispatch.json`), `prompt` = the exact
+  content of `<attempt>/prompt.txt` (the printed line states how the file
+  ends: add or drop no final newline), a short neutral `description` label
+  and nothing else but an optional `run_in_background` — no `model` and no
+  `effort` (the Agent tool's per-call `model` and `effort` both outrank the
+  preset's frontmatter, so passing either replaces the pin; § claude
+  fresh-eye leg, Call shape and call check). The renderer derives the
+  `subagent_type` from the entry's
   `claude.agent`: under a true `review_web_authorized` the preset's web twin
   (`-web` / `-high-web` / `-max-web` / `-fable-web`), under a false one the
   no-web base preset (`roster_v2.render_dispatch`, `CLAUDE_WEB_TWINS`) — save
@@ -133,14 +137,14 @@ form, codex as its one `-c model="<v>"` token.
   A non-null `claude.effort` or `claude.model` is REFUSED by the resolver
   (`roster_v2._check_capabilities`, mirroring the `gemini.effort`
   refusal beside them): the native `Agent` dispatch names a `subagent_type`
-  and passes no effort (the tool has no effort parameter) and no `model`
-  (a per-call model outranks the frontmatter), so BOTH the effort tier and
+  and passes no `effort` and no `model` (a per-call value of either outranks
+  the frontmatter), so BOTH the effort tier and
   the model are pinned INSIDE the named agent preset's frontmatter and a
   different tier or model is a DIFFERENT SHIPPED preset, named by its bare
-  name (effort has no per-invocation override; the closed list and the guide:
+  name (the closed list and the guide:
   SKILL rule 15).
   A roster that records an effort or a model
-  the dispatch cannot apply is a lie frozen into the round record, so both
+  the dispatch does not apply is a lie frozen into the round record, so both
   fields must be null on host A.
   **Admission of the saved reply** — the end marker decides which text is
   admitted, and it is the only thing that decides it
@@ -1007,8 +1011,8 @@ spec `contracts/gemini-readonly.verify.toml` (V1-V5).
   pins. Escalation for a very-important AND algorithmically
   complex round = `subagent_type: triad-dispatch:cross-family-review-reviewer-max` (identical
   body, `effort: max`; the entry's `claude.agent` names it and a true web
-  condition spawns `-max-web`). Effort is frontmatter-fixed with no per-invocation
-  override, so the sibling definition IS the escalation mechanism. A THIRD
+  condition spawns `-max-web`). The review call passes no `effort` (Call shape
+  and call check, below), so the sibling definition IS the escalation mechanism. A THIRD
   sibling, `cross-family-review-reviewer-high` (identical body, `effort:
   high`), is an opt-in preset that no shipped default enables; a FOURTH,
   `cross-family-review-reviewer-fable` (identical body, `model: fable`,
@@ -1034,6 +1038,34 @@ spec `contracts/gemini-readonly.verify.toml` (V1-V5).
   review, no severity deflation or inflation, the verdict-selection rule); the
   leader adds no persona, intensity request or predicted-defect list (SKILL
   rules 10-11, R-PROMPT). Its depth lever is the preset's frontmatter effort.
+- **Call shape and call check (R-BIND, case C85).** The native call carries
+  the printed `subagent_type`, `prompt` = the exact decoded content of
+  `<attempt>/prompt.txt` (its final newline kept when the file has one, none
+  added when it has none — the printed line states which), a `description`
+  used only as a neutral label, and optionally `run_in_background`: no
+  `model`, no `effort`, no other field. Measured on Claude Code 2.1.340: the
+  reviewer receives the `prompt` string unchanged (leading and trailing
+  spaces, a final newline or its absence) and is not shown the `description`;
+  a call with no `description` is refused before any reviewer starts; a call
+  that passes no `model` and no `effort` runs at the preset's own. The host
+  holds no receipt of the native call (spec DL-18), so the leader compares
+  its own call with the printed line:
+  - **Before sending** — correct any difference.
+  - **Refused before launch** (no reviewer started) — send the printed call
+    again on the same attempt; the basis is unchanged (R-RETRY), no new round.
+  - **A differing call that started a reviewer** — another `subagent_type`,
+    a `prompt` that differs in any character, a `description` that carries
+    an instruction or input for the reviewer, a passed `model` / `effort` or
+    any other extra field: record its reply as usual (save, `admit:`), keep
+    every file, write the mismatch (the attempt's `binding.json` values and
+    what differed) into the leader's notes and the project's durable review
+    record, both outside the packet directory, hold the round from gate use
+    whatever `collect` prints, and prepare a new round for every entry.
+  - **A sent call visible only in part** — compare every visible field: a
+    visible difference or extra field is the differing call above; the
+    fields that cannot be seen are unverified and block nothing.
+  - **A call no longer visible** (after a compaction) with no recorded
+    mismatch — unverified, and it blocks nothing.
 - **Output contract (structured verdict, no wrapper).** The printed
   `prompt.txt` already carries the verdict shape (the vendored
   `claude-verdict-shape` clause) and the leader appends nothing (SKILL rule

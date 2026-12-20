@@ -1,6 +1,6 @@
 ---
 name: "cross-family-review-reviewer-high"
-description: "HIGH-effort sibling of `cross-family-review-reviewer` — the same READ-ONLY, evidence-centred claude fresh-eye pre-merge reviewer, run at opus effort `high` instead of `xhigh`. Invoked ONLY by name (`subagent_type: triad-dispatch:cross-family-review-reviewer-high`) from the `triad-cross-family-review` skill, for a v2 roster entry whose claude.agent names it (a round with web spawns its `-web` twin instead); no shipped default roster enables it. Same packet input, same distilled verdict output (SAFE TO MERGE / MERGE WITH FIXES / DO NOT MERGE) with file:line evidence, same Read/Grep/Glob-only containment. Effort is frontmatter-fixed (no per-invocation override), which is why this sibling definition exists at all."
+description: "HIGH-effort sibling of `cross-family-review-reviewer` — the same READ-ONLY, evidence-centred claude fresh-eye pre-merge reviewer, run at opus effort `high` instead of `xhigh`. Invoked ONLY by name (`subagent_type: triad-dispatch:cross-family-review-reviewer-high`) from the `triad-cross-family-review` skill, for a v2 roster entry whose claude.agent names it (a round with web spawns its `-web` twin instead); no shipped default roster enables it. Same packet input, same distilled verdict output (SAFE TO MERGE / MERGE WITH FIXES / DO NOT MERGE) with file:line evidence, same Read/Grep/Glob-only containment. Effort is frontmatter-fixed (the skill's spawn passes no effort), which is why this sibling definition exists at all."
 tools: Read, Grep, Glob
 model: opus
 effort: high

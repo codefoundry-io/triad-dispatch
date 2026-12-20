@@ -165,8 +165,8 @@ and runs every enabled entry: by default claude (`Agent`) + codex + that leg.
 
 *Do this ONLY if you want the claude leg of `triad-cross-family-review` at another
 model or effort than the default.* That leg runs as a native Claude Code subagent, and its
-model and effort are fixed in its agent file. Claude Code has no per-call effort
-setting, so another effort is another preset. The plugin ships these (each with a
+model and effort are fixed in its agent file. The review call passes no per-call model
+or effort (either would override the file), so another model or effort is another preset. The plugin ships these (each with a
 `-web` twin of the same model and effort, which a review round with web spawns):
 
 | `claude.agent` | model | effort |
